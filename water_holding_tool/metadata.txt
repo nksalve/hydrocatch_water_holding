@@ -1,0 +1,18 @@
+[general]
+name=HydroCatch: Post-Rain Water Holding Analyzer
+qgisMinimumVersion=3.0
+supportsQt6=True
+qgisMaximumVersion=4.99
+description=Extracts post-rain depression storage basins, computes water holding volume (m³), ponding depths, surface area, and exports styled QGIS layers & Google Earth KML.
+version=1.0.0
+author=Nikunj Salve
+email=nksalve.work@gmail.com
+about=HydroCatch automatically runs Priority-Flood depression filling on any digital elevation model (DEM), extracting post-rain water holding areas, ponding depths, and volumetric storage capacity with graduated blue symbology and Google Earth KML export.
+tracker=https://github.com
+repository=https://github.com
+tags=hydrology, water holding, rain, ponding, depressions, volume, cutsheet, dem, elevation, kml
+category=Raster
+icon=icon.png
+experimental=False
+deprecated=False
+server=False

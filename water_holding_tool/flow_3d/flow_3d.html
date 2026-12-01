@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydroCatch 3D — Rain & Flow Simulator</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0e1411;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
+      font-size: 15px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">Initializing 3D Rain & Flow Physics Engine...</div>
+  <script src="three.min.js"></script>
+  <script src="OrbitControls.js"></script>
+  <script src="flow.js"></script>
+  <script src="sim_data.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      if (!window.QGIS_DEM_DATA) {
+        document.getElementById("loading").textContent = "Waiting for DEM data from QGIS...";
+        return;
+      }
+      var d = window.QGIS_DEM_DATA;
+      var n = d.W * d.H;
+      var exArr = new Float32Array(d.ex);
+      var secArr = new Int8Array(d.sec);
+      var src = {
+        W: d.W,
+        H: d.H,
+        ex: exArr,
+        design: exArr,
+        sec: secArr,
+        hasDesign: false,
+        cell: d.cell,
+        units: "m",
+        qgisMode: true,
+        photoDataUrl: d.photoDataUrl || null
+      };
+      FlowView.open(src);
+    });
+  </script>
+</body>
+</html>
